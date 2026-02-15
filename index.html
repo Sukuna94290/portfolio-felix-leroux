@@ -1,0 +1,2444 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Félix LEROUX - Portfolio BTS SIO SISR</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ========================================
+           VARIABLES CSS
+           ======================================== */
+        :root {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-card: #1e293b;
+            --accent-blue: #3b82f6;
+            --accent-blue-hover: #2563eb;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+            --gradient-start: #3b82f6;
+            --gradient-end: #8b5cf6;
+        }
+
+        /* ========================================
+           BASE STYLES
+           ======================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Syne', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animated background gradient */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(59, 130, 246, 0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.08) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+            animation: gradientShift 15s ease-in-out infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.1); }
+        }
+
+        /* ========================================
+           NAVIGATION
+           ======================================== */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); }
+            to { transform: translateY(0); }
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 3rem;
+            list-style: none;
+            padding: 1.5rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--gradient-start), var(--gradient-end));
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--accent-blue);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* ========================================
+           LAYOUT CONTAINERS
+           ======================================== */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        section {
+            min-height: 100vh;
+            padding: 8rem 0 4rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+        }
+
+        section:nth-child(2) { animation-delay: 0.2s; }
+        section:nth-child(3) { animation-delay: 0.4s; }
+        section:nth-child(4) { animation-delay: 0.6s; }
+
+        /* ========================================
+           HERO SECTION (ACCUEIL)
+           ======================================== */
+        #accueil {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 900px;
+        }
+
+        .profile-image-container {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 2rem;
+            border-radius: 50%;
+            border: 4px solid var(--accent-blue);
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(59, 130, 246, 0.3);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .profile-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid var(--accent-blue);
+            border-radius: 50px;
+            color: var(--accent-blue);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            letter-spacing: 1px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+        }
+
+        h1 {
+            font-size: 5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--text-primary), var(--accent-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+            letter-spacing: -2px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 3rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            color: white;
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-primary);
+            border: 2px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent-blue);
+            background: rgba(59, 130, 246, 0.1);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--accent-blue);
+            border: 2px solid var(--accent-blue);
+        }
+
+        .btn-outline:hover {
+            background: var(--accent-blue);
+            color: white;
+        }
+
+        /* ========================================
+           SECTION TITLES
+           ======================================== */
+        .section-title {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 3rem;
+            text-align: center;
+            letter-spacing: -1px;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gradient-start), var(--gradient-end));
+            border-radius: 2px;
+        }
+
+        /* ========================================
+           PARCOURS SECTION - FORMATION
+           ======================================== */
+        .formation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .formation-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .formation-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.05), rgba(139, 92, 246, 0.05));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .formation-card:hover::before {
+            opacity: 1;
+        }
+
+        .formation-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-blue);
+            box-shadow: 0 20px 60px rgba(59, 130, 246, 0.2);
+        }
+
+        .formation-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .formation-year {
+            color: var(--accent-blue);
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .formation-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .formation-school {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ========================================
+           PARCOURS SECTION - STAGES
+           ======================================== */
+        .stages-grid {
+            display: grid;
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .stage-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .stage-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-blue);
+            box-shadow: 0 20px 60px rgba(59, 130, 246, 0.2);
+        }
+
+        .stage-header {
+            padding: 2.5rem;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(139, 92, 246, 0.1));
+            border-bottom: 1px solid var(--border-color);
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        .stage-info h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .stage-position {
+            color: var(--accent-blue);
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .stage-meta {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .stage-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .stage-meta-item span:first-child {
+            font-size: 1.2rem;
+        }
+
+        .stage-map {
+            width: 300px;
+            height: 200px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px solid var(--border-color);
+        }
+
+        .stage-content {
+            padding: 2.5rem;
+        }
+
+        .missions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .mission-card {
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .mission-card:hover {
+            background: rgba(59, 130, 246, 0.1);
+            border-color: var(--accent-blue);
+            transform: translateX(5px);
+        }
+
+        .mission-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .mission-text {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* ========================================
+           COMPÉTENCES SECTION
+           ======================================== */
+        .competences-intro {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 4rem;
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .skill-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .skill-card:hover {
+            border-color: var(--accent-blue);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(59, 130, 246, 0.2);
+        }
+
+        .skill-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .skill-card h3 {
+            color: var(--accent-blue);
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+        }
+
+        .skill-tag {
+            padding: 0.5rem 1rem;
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid var(--accent-blue);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .skill-tag:hover {
+            background: var(--accent-blue);
+            color: white;
+        }
+
+        /* Tableau de synthèse BTS */
+        .bts-synthese {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 3rem;
+            margin-top: 4rem;
+        }
+
+        .bts-synthese h3 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: var(--accent-blue);
+        }
+
+        .synthese-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .synthese-block {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem;
+        }
+
+        .synthese-block h4 {
+            color: var(--accent-blue);
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .synthese-block ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .synthese-block li {
+            padding: 0.5rem 0;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .synthese-block li::before {
+            content: '✓';
+            color: var(--accent-blue);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* ========================================
+           PROJETS SECTION
+           ======================================== */
+        .projets-intro {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 4rem;
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-blue);
+            box-shadow: 0 20px 60px rgba(59, 130, 246, 0.2);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(139, 92, 246, 0.2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .project-content {
+            padding: 2rem;
+        }
+
+        .project-category {
+            color: var(--accent-blue);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .project-description {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            padding: 0.4rem 1rem;
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid var(--accent-blue);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: var(--accent-blue);
+            font-weight: 500;
+        }
+
+        /* ========================================
+           VEILLE TECHNOLOGIQUE SECTION
+           ======================================== */
+        .veille-intro {
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto 4rem;
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            line-height: 1.8;
+        }
+
+        .veille-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 1rem 2rem;
+            background: var(--bg-card);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            color: var(--text-secondary);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .tab-btn:hover,
+        .tab-btn.active {
+            border-color: var(--accent-blue);
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--accent-blue);
+        }
+
+        .veille-content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .veille-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .veille-card:hover {
+            border-color: var(--accent-blue);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(59, 130, 246, 0.2);
+        }
+
+        .veille-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .veille-card h3 {
+            color: var(--accent-blue);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .veille-card p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        .veille-card ul {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .veille-card li {
+            padding: 0.5rem 0;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+
+        .veille-card li::before {
+            content: '▸';
+            color: var(--accent-blue);
+            font-weight: bold;
+            margin-top: 0.2rem;
+        }
+
+        /* ========================================
+           CONTACT SECTION
+           ======================================== */
+        #contact {
+            padding: 6rem 0;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            align-items: start;
+        }
+
+        .contact-info-section h3 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: var(--accent-blue);
+        }
+
+        .contact-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .contact-card:hover {
+            border-color: var(--accent-blue);
+            transform: translateX(5px);
+        }
+
+        .contact-card-icon {
+            font-size: 2rem;
+            color: var(--accent-blue);
+        }
+
+        .contact-card-content {
+            flex: 1;
+        }
+
+        .contact-card-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 0.3rem;
+        }
+
+        .contact-card-value {
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .contact-card-value a {
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-card-value a:hover {
+            color: var(--accent-blue);
+        }
+
+        /* Contact Form */
+        .contact-form-section h3 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: var(--accent-blue);
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group label {
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1rem;
+            color: var(--text-primary);
+            font-family: 'Syne', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .form-submit {
+            width: 100%;
+        }
+
+        /* ========================================
+           FOOTER
+           ======================================== */
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-top: 4rem;
+        }
+
+        footer p {
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-blue);
+        }
+
+        /* ========================================
+           RESPONSIVE DESIGN
+           ======================================== */
+        @media (max-width: 1024px) {
+            .formation-grid,
+            .projects-grid,
+            .skills-grid,
+            .veille-content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .stage-header {
+                grid-template-columns: 1fr;
+            }
+
+            .stage-map {
+                width: 100%;
+            }
+
+            h1 {
+                font-size: 3.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 1.5rem;
+                padding: 1rem;
+            }
+
+            nav a {
+                font-size: 0.85rem;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            section {
+                padding: 6rem 0 3rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .btn {
+                justify-content: center;
+            }
+
+            .formation-grid,
+            .missions-grid,
+            .synthese-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .veille-tabs {
+                flex-direction: column;
+            }
+
+            .tab-btn {
+                width: 100%;
+            }
+        }
+
+        /* ========================================
+           UTILITIES
+           ======================================== */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent-blue);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-blue-hover);
+        }
+
+        /* Hidden class for tab content */
+        .hidden {
+            display: none;
+        }
+
+        /* ========================================
+           PROJECT FILTERS
+           ======================================== */
+        .project-filters {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.8rem 2rem;
+            background: var(--bg-card);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            color: var(--text-secondary);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            font-family: 'Syne', sans-serif;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            border-color: var(--accent-blue);
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--accent-blue);
+        }
+
+        /* ========================================
+           PROJECT MODAL
+           ======================================== */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .modal-content {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            max-width: 900px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideUp 0.3s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            padding: 3rem 3rem 2rem;
+            border-bottom: 1px solid var(--border-color);
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(139, 92, 246, 0.1));
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--border-color);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: var(--accent-blue);
+            color: white;
+            transform: rotate(90deg);
+        }
+
+        .modal-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .modal-category {
+            color: var(--accent-blue);
+            font-size: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .modal-body {
+            padding: 3rem;
+        }
+
+        .procedure-section {
+            margin-bottom: 3rem;
+        }
+
+        .procedure-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .procedure-section h3 {
+            font-size: 1.8rem;
+            color: var(--accent-blue);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .procedure-content {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+        }
+
+        .procedure-content p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .procedure-content ul,
+        .procedure-content ol {
+            color: var(--text-secondary);
+            margin-left: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .procedure-content li {
+            margin-bottom: 1rem;
+            padding-left: 0.5rem;
+        }
+
+        .procedure-content strong {
+            color: var(--accent-blue);
+            font-weight: 600;
+        }
+
+        .procedure-steps {
+            counter-reset: step-counter;
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .procedure-steps li {
+            counter-increment: step-counter;
+            position: relative;
+            padding-left: 3.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .procedure-steps li::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 2.5rem;
+            height: 2.5rem;
+            background: var(--accent-blue);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .tech-badge {
+            padding: 0.5rem 1rem;
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid var(--accent-blue);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--accent-blue);
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            .modal-content {
+                max-height: 95vh;
+            }
+
+            .modal-header,
+            .modal-body {
+                padding: 2rem 1.5rem;
+            }
+
+            .modal-title {
+                font-size: 1.8rem;
+            }
+
+            .procedure-section h3 {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ========================================
+         NAVIGATION
+         ======================================== -->
+    <nav>
+        <ul>
+            <li><a href="#accueil">🏠 Accueil</a></li>
+            <li><a href="#parcours">🎓 Parcours</a></li>
+            <li><a href="#competences">⚙️ Compétences</a></li>
+            <li><a href="#projets">💼 Projets</a></li>
+            <li><a href="#veille">🔍 Veille</a></li>
+            <li><a href="#contact">📧 Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- ========================================
+         SECTION ACCUEIL
+         ======================================== -->
+    <section id="accueil">
+        <div class="container">
+            <div class="hero-content">
+                <!-- Photo de profil -->
+                <div class="profile-image-container">
+                    <img src="assets/img/photo_profile.png" alt="Photo de Félix Leroux" class="profile-photo">
+>
+                </div>
+
+                <div class="hero-tag">BTS SIO SISR - 2ème année</div>
+                <h1>Félix LEROUX</h1>
+                <p class="hero-subtitle">Administrateur Systèmes & Réseaux</p>
+                <p class="hero-description">
+                    Passionné par les infrastructures IT, je me spécialise en administration systèmes Windows/Linux et réseaux d'entreprise.
+                </p>
+                
+                <!-- Boutons CTA -->
+                <div class="cta-buttons">
+                    <a href="https://drive.google.com/file/d/1dOCSc949i19VywOfcoKAn9fPE5xf9epx/view?usp=drive_link" target="_blank" class="btn btn-primary">
+                        📄 Télécharger mon CV
+                    </a>
+                    <a href="#projets" class="btn btn-secondary">
+                        💼 Voir mes projets
+                    </a>
+                    <a href="https://www.linkedin.com/in/felix-leroux-28a6a7265" target="_blank" class="btn btn-outline">
+                        🔗 LinkedIn
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         SECTION PARCOURS
+         ======================================== -->
+    <section id="parcours">
+        <div class="container">
+            <h2 class="section-title">Mon Parcours</h2>
+
+            <!-- FORMATION -->
+            <h3 style="font-size: 2rem; color: var(--accent-blue); margin-bottom: 2rem; text-align: center;">🎓 Formation</h3>
+            <div class="formation-grid">
+                <div class="formation-card">
+                    <div class="formation-icon">🎓</div>
+                    <div class="formation-year">2024 - 2026</div>
+                    <h3 class="formation-title">BTS SIO option SISR</h3>
+                    <p class="formation-school">Lycée Parc de Vilgénis - Massy</p>
+                </div>
+
+                <div class="formation-card">
+                    <div class="formation-icon">📚</div>
+                    <div class="formation-year">2021 - 2024</div>
+                    <h3 class="formation-title">Bac Pro SN</h3>
+                    <p class="formation-school">Réseaux Informatiques et Systèmes Communicants</p>
+                </div>
+            </div>
+
+            <!-- STAGES -->
+            <h3 style="font-size: 2rem; color: var(--accent-blue); margin: 4rem 0 2rem; text-align: center;">🏢 Expériences Professionnelles</h3>
+            <div class="stages-grid">
+                <!-- Stage 1: Oh My Tel -->
+                <div class="stage-card">
+                    <div class="stage-header">
+                        <div class="stage-info">
+                            <h3>Oh My Tel </h3>
+                            <p class="stage-position">Technicien informatique stagiaire</p>
+                            <div class="stage-meta">
+                                <div class="stage-meta-item">
+                                    <span>📍</span>
+                                    <span>Villeneuve-le-Roi, Île-de-France</span>
+                                </div>
+                                <div class="stage-meta-item">
+                                    <span>📆</span>
+                                    <span>2 juin - 4 juillet 2025 (5 semaines)</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="stage-map">
+                            <!-- Carte Google Maps pour Oh My Tel -->
+                            <iframe 
+                                width="100%" 
+                                height="100%" 
+                                frameborder="0" 
+                                style="border:0"
+                                src="https://www.google.com/maps/embed/v1/place?key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8&q=12+Rue+Hippolyte+Caillat,+94290+Villeneuve-le-Roi&zoom=15"
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                    </div>
+                    <div class="stage-content">
+                        <div class="missions-grid">
+                            <div class="mission-card">
+                                <div class="mission-icon">🆘</div>
+                                <p class="mission-text">Support informatique de proximité</p>
+                            </div>
+                            <div class="mission-card">
+                                <div class="mission-icon">📊</div>
+                                <p class="mission-text">Inventaire et gestion du parc informatique</p>
+                            </div>
+                            <div class="mission-card">
+                                <div class="mission-icon">💻</div>
+                                <p class="mission-text">Installation et configuration Windows</p>
+                            </div>
+                            <div class="mission-card">
+                                <div class="mission-icon">🛠️</div>
+                                <p class="mission-text">Dépannage matériel (PC, imprimantes)</p>
+                            </div>
+                            <div class="mission-card">
+                                <div class="mission-icon">👥</div>
+                                <p class="mission-text">Assistance utilisateurs sur site</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stage 2: DGFIP -->
+                <div class="stage-card">
+                    <div class="stage-header">
+                        <div class="stage-info">
+                            <h3>Direction Générale des Finances Publiques (DGFIP)</h3>
+                            <p class="stage-position">Technicien systèmes & réseaux stagiaire</p>
+                            <div class="stage-meta">
+                                <div class="stage-meta-item">
+                                    <span>📍</span>
+                                    <span>16 rue Notre-Dame-des-Victoires, Paris 75002</span>
+                                </div>
+                                <div class="stage-meta-item">
+                                    <span>📆</span>
+                                    <span>17 novembre - 19 décembre 2025</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="stage-map">
+                            <!-- Carte Google Maps pour DGFIP -->
+                            <iframe 
+                                width="100%" 
+                                height="100%" 
+                                frameborder="0" 
+                                style="border:0"
+                                src="https://www.google.com/maps/embed/v1/place?key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8&q=16+rue+Notre-Dame-des-Victoires,+75002+Paris&zoom=15"
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                    </div>
+                    <div class="stage-content">
+                        <div class="missions-grid">
+                            <div class="mission-card">
+                                <div class="mission-icon">💻</div>
+                                <p class="mission-text">Déploiement de postes Windows 11</p>
+                            </div>
+                            <div class="mission-card">
+                                <div class="mission-icon">🆘</div>
+                                <p class="mission-text">Support utilisateurs niveau N2</p>
+                            </div>
+                            <div class="mission-card">
+                                <div class="mission-icon">🌐</div>
+                                <p class="mission-text">Brassage réseau et câblage</p>
+                            </div>
+                            <div class="mission-card">
+                                <div class="mission-icon">📋</div>
+                                <p class="mission-text">Gestion du parc informatique</p>
+                            </div>
+                            <div class="mission-card">
+                                <div class="mission-icon">🛡️</div>
+                                <p class="mission-text">Effacement sécurisé avec ShredOS</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         SECTION COMPÉTENCES
+         ======================================== -->
+    <section id="competences">
+        <div class="container">
+            <h2 class="section-title">Compétences Techniques</h2>
+            <p class="competences-intro">
+                Compétences développées en formation BTS SIO SISR et lors de mes expériences professionnelles.
+            </p>
+
+            <div class="skills-grid">
+                <!-- Systèmes -->
+                <div class="skill-card">
+                    <div class="skill-icon">🖥️</div>
+                    <h3>Systèmes</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Windows 10/11</span>
+                        <span class="skill-tag">Windows Server</span>
+                        <span class="skill-tag">Serveur de fichiers</span>
+                        <span class="skill-tag">DFS</span>
+                        <span class="skill-tag">Droits d'accès</span>
+                    </div>
+                </div>
+
+                <!-- Réseaux -->
+                <div class="skill-card">
+                    <div class="skill-icon">🌐</div>
+                    <h3>Réseaux</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">TCP/IP</span>
+                        <span class="skill-tag">VLAN</span>
+                        <span class="skill-tag">LACP</span>
+                        <span class="skill-tag">SNMP</span>
+                        <span class="skill-tag">Supervision</span>
+                        <span class="skill-tag">Switches</span>
+                    </div>
+                </div>
+
+                <!-- Support -->
+                <div class="skill-card">
+                    <div class="skill-icon">🛠️</div>
+                    <h3>Support Utilisateur</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Incidents N1/N2</span>
+                        <span class="skill-tag">Helpdesk</span>
+                        <span class="skill-tag">Documentation</span>
+                        <span class="skill-tag">Assistance</span>
+                        <span class="skill-tag">Ticketing</span>
+                    </div>
+                </div>
+
+                <!-- Cybersécurité -->
+                <div class="skill-card">
+                    <div class="skill-icon">🔐</div>
+                    <h3>Cybersécurité</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">ShredOS</span>
+                        <span class="skill-tag">Effacement sécurisé</span>
+                        <span class="skill-tag">Bonnes pratiques</span>
+                        <span class="skill-tag">RGPD</span>
+                    </div>
+                </div>
+
+                <!-- Supervision -->
+                <div class="skill-card">
+                    <div class="skill-icon">📊</div>
+                    <h3>Supervision & Logs</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">CheckMK</span>
+                        <span class="skill-tag">SNMPv3</span>
+                        <span class="skill-tag">Elastic Stack</span>
+                        <span class="skill-tag">Kibana</span>
+                        <span class="skill-tag">Alertes</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tableau de synthèse BTS -->
+            <div class="bts-synthese">
+                <h3>📊 Tableau de Synthèse BTS SIO SISR</h3>
+                
+                <!-- Bouton pour télécharger le tableau E4 -->
+                <div style="text-align: center; margin-bottom: 2rem;">
+                    <a href="https://drive.google.com/file/d/1NcR0Drp0QfLqgYtOyvAfqMsp_mq9eMIY/view?usp=sharing" target="_blank" class="btn btn-primary">
+                        📄 Télécharger le tableau de synthèse E4
+                    </a>
+                </div>
+
+                <div class="synthese-grid">
+                    <!-- Bloc E4 -->
+                    <div class="synthese-block">
+                        <h4>🎯 E4 - Conception et maintenance de solutions informatiques</h4>
+                        <ul>
+                            <li>Gestion du patrimoine informatique</li>
+                            <li>Répondre aux incidents et demandes d'assistance</li>
+                            <li>Développer la présence en ligne</li>
+                            <li>Travailler en mode projet</li>
+                            <li>Mettre à disposition des utilisateurs un service informatique</li>
+                        </ul>
+                    </div>
+
+                    <!-- Bloc E5 -->
+                    <div class="synthese-block">
+                        <h4>🎯 E5 - Cybersécurité des services informatiques</h4>
+                        <ul>
+                            <li>Protéger les données à caractère personnel</li>
+                            <li>Préserver l'identité numérique</li>
+                            <li>Sécuriser les équipements et les usages</li>
+                            <li>Garantir la disponibilité, l'intégrité et la confidentialité</li>
+                            <li>Assurer la cybersécurité d'une infrastructure réseau</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         SECTION PROJETS
+         ======================================== -->
+    <section id="projets">
+        <div class="container">
+            <h2 class="section-title">Mes Projets</h2>
+            <p class="projets-intro">
+                Projets réalisés en cours de formation et lors de mes stages professionnels.
+            </p>
+
+            <!-- Filtres de projets -->
+            <div class="project-filters">
+                <button class="filter-btn active" onclick="filterProjects('all')">📁 Tous</button>
+                <button class="filter-btn" onclick="filterProjects('school')">🎓 Projets École</button>
+                <button class="filter-btn" onclick="filterProjects('internship')">💼 Projets Stage</button>
+            </div>
+
+            <div class="projects-grid">
+                <!-- Projet Stage: Effacement sécurisé ShredOS -->
+                <div class="project-card" data-category="internship" onclick="openProjectModal('shredos')">
+                    <div class="project-image">🛡️</div>
+                    <div class="project-content">
+                        <p class="project-category">Stage DGFIP</p>
+                        <h3 class="project-title">Effacement sécurisé ShredOS</h3>
+                        <p class="project-description">
+                            Mise en place de procédures d'effacement sécurisé des supports de stockage conformes RGPD avec ShredOS.
+                        </p>
+                        <div class="project-tags">
+                            <span class="tag">ShredOS</span>
+                            <span class="tag">Sécurité</span>
+                            <span class="tag">RGPD</span>
+                            <span class="tag">Documentation</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projet 1: CheckMK -->
+                <div class="project-card" data-category="school" onclick="openProjectModal('checkmk')">
+                    <div class="project-image">📊</div>
+                    <div class="project-content">
+                        <p class="project-category">Projet École</p>
+                        <h3 class="project-title">Supervision avec CheckMK</h3>
+                        <p class="project-description">
+                            Mise en place d'une solution de supervision réseau avec CheckMK, monitoring SNMPv3 et système d'alertes.
+                        </p>
+                        <div class="project-tags">
+                            <span class="tag">CheckMK</span>
+                            <span class="tag">SNMPv3</span>
+                            <span class="tag">Monitoring</span>
+                            <span class="tag">Alertes</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projet 2: Centralisation logs -->
+                <div class="project-card" data-category="school" onclick="openProjectModal('logs')">
+                    <div class="project-image">📝</div>
+                    <div class="project-content">
+                        <p class="project-category">Projet École</p>
+                        <h3 class="project-title">Centralisation des logs</h3>
+                        <p class="project-description">
+                            Déploiement d'une stack Elastic avec Kibana pour centraliser et analyser les logs systèmes et applications.
+                        </p>
+                        <div class="project-tags">
+                            <span class="tag">Elastic Stack</span>
+                            <span class="tag">Kibana</span>
+                            <span class="tag">Logs</span>
+                            <span class="tag">Analyse</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projet 3: Haute disponibilité -->
+                <div class="project-card" data-category="school">
+                    <div class="project-image">🔄</div>
+                    <div class="project-content">
+                        <p class="project-category">Projet École</p>
+                        <h3 class="project-title">Haute disponibilité réseau</h3>
+                        <p class="project-description">
+                            Infrastructure réseau hautement disponible avec StackWise, LACP et plan de continuité d'activité (PCA).
+                        </p>
+                        <div class="project-tags">
+                            <span class="tag">StackWise</span>
+                            <span class="tag">LACP</span>
+                            <span class="tag">PCA</span>
+                            <span class="tag">Redondance</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projet 4: Déploiement Windows -->
+                <div class="project-card" data-category="school">
+                    <div class="project-image">🖥️</div>
+                    <div class="project-content">
+                        <p class="project-category">Projet École</p>
+                        <h3 class="project-title">Déploiement Windows automatisé</h3>
+                        <p class="project-description">
+                            Création d'un système de déploiement automatisé de postes Windows avec configuration et scripts PowerShell.
+                        </p>
+                        <div class="project-tags">
+                            <span class="tag">Windows 10/11</span>
+                            <span class="tag">PowerShell</span>
+                            <span class="tag">Automatisation</span>
+                            <span class="tag">Déploiement</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projet 5: Architecture réseau -->
+                <div class="project-card" data-category="school">
+                    <div class="project-image">🌐</div>
+                    <div class="project-content">
+                        <p class="project-category">Projet École</p>
+                        <h3 class="project-title">Architecture réseau multi-VLAN</h3>
+                        <p class="project-description">
+                            Conception et déploiement d'une infrastructure réseau segmentée avec VLANs et routage inter-VLAN.
+                        </p>
+                        <div class="project-tags">
+                            <span class="tag">VLAN</span>
+                            <span class="tag">Routage</span>
+                            <span class="tag">Switches</span>
+                            <span class="tag">Segmentation</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         SECTION VEILLE TECHNOLOGIQUE
+         ======================================== -->
+    <section id="veille">
+        <div class="container">
+            <h2 class="section-title">Veille Technologique</h2>
+            <p class="veille-intro">
+                Mon sujet de veille : <strong style="color: var(--accent-blue);">Les solutions de stockage et de sauvegarde en entreprise</strong><br>
+                Exploration des différentes technologies et enjeux liés au stockage et à la sauvegarde des données.
+            </p>
+
+            <!-- Onglets de navigation -->
+            <div class="veille-tabs">
+                <button class="tab-btn active" onclick="showVeilleTab('stockage')">💾 Stockage</button>
+                <button class="tab-btn" onclick="showVeilleTab('nas-san')">🗄️ NAS / SAN</button>
+                <button class="tab-btn" onclick="showVeilleTab('sauvegarde')">☁️ Sauvegarde</button>
+                <button class="tab-btn" onclick="showVeilleTab('securite')">🔐 Sécurité & PRA</button>
+            </div>
+
+            <!-- Contenu Stockage Local vs Cloud -->
+            <div id="tab-stockage" class="veille-content-grid">
+                <div class="veille-card">
+                    <div class="veille-icon">💽</div>
+                    <h3>Stockage Local</h3>
+                    <p>Le stockage local désigne les données stockées physiquement sur site.</p>
+                    <ul>
+                        <li>Contrôle total des données</li>
+                        <li>Performances élevées (faible latence)</li>
+                        <li>Pas de dépendance Internet</li>
+                        <li>Coûts matériels importants</li>
+                        <li>Maintenance interne nécessaire</li>
+                    </ul>
+                </div>
+
+                <div class="veille-card">
+                    <div class="veille-icon">☁️</div>
+                    <h3>Stockage Cloud</h3>
+                    <p>Stockage externalisé chez un prestataire (AWS, Azure, Google Cloud).</p>
+                    <ul>
+                        <li>Scalabilité illimitée</li>
+                        <li>Paiement à l'usage</li>
+                        <li>Haute disponibilité</li>
+                        <li>Dépendance à la connexion Internet</li>
+                        <li>Questions de souveraineté des données</li>
+                    </ul>
+                </div>
+
+                <div class="veille-card">
+                    <div class="veille-icon">⚖️</div>
+                    <h3>Approche Hybride</h3>
+                    <p>Combinaison des deux approches pour optimiser coûts et performances.</p>
+                    <ul>
+                        <li>Données critiques en local</li>
+                        <li>Archivage et backup dans le cloud</li>
+                        <li>Flexibilité et résilience</li>
+                        <li>Optimisation des coûts</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Contenu NAS / SAN -->
+            <div id="tab-nas-san" class="veille-content-grid hidden">
+                <div class="veille-card">
+                    <div class="veille-icon">🗃️</div>
+                    <h3>NAS (Network Attached Storage)</h3>
+                    <p>Serveur de fichiers connecté au réseau local, accessible via Ethernet.</p>
+                    <ul>
+                        <li>Protocoles : SMB, NFS, FTP</li>
+                        <li>Accès au niveau fichier</li>
+                        <li>Installation et gestion simples</li>
+                        <li>Coûts accessibles pour PME</li>
+                        <li>Exemples : Synology, QNAP, Netgear</li>
+                    </ul>
+                </div>
+
+                <div class="veille-card">
+                    <div class="veille-icon">🏢</div>
+                    <h3>SAN (Storage Area Network)</h3>
+                    <p>Réseau dédié au stockage, haute performance pour infrastructures critiques.</p>
+                    <ul>
+                        <li>Protocoles : Fibre Channel, iSCSI</li>
+                        <li>Accès au niveau bloc</li>
+                        <li>Très hautes performances</li>
+                        <li>Coûts élevés (grandes entreprises)</li>
+                        <li>Redondance et haute disponibilité</li>
+                    </ul>
+                </div>
+
+                <div class="veille-card">
+                    <div class="veille-icon">🔀</div>
+                    <h3>Comparaison</h3>
+                    <p>Choisir selon les besoins métier et le budget disponible.</p>
+                    <ul>
+                        <li>NAS : PME, partage de fichiers simple</li>
+                        <li>SAN : grandes entreprises, bases de données critiques</li>
+                        <li>NAS plus simple à déployer</li>
+                        <li>SAN offre de meilleures performances</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Contenu Sauvegardes -->
+            <div id="tab-sauvegarde" class="veille-content-grid hidden">
+                <div class="veille-card">
+                    <div class="veille-icon">🏠</div>
+                    <h3>Sauvegarde On-Premise</h3>
+                    <p>Sauvegardes réalisées sur site avec du matériel local.</p>
+                    <ul>
+                        <li>Contrôle total des données</li>
+                        <li>Rapidité de restauration</li>
+                        <li>Coût matériel (serveurs, baies)</li>
+                        <li>Risque de sinistre (incendie, vol)</li>
+                        <li>Technologies : bandes LTO, disques</li>
+                    </ul>
+                </div>
+
+                <div class="veille-card">
+                    <div class="veille-icon">☁️</div>
+                    <h3>Sauvegarde Cloud</h3>
+                    <p>Externalisation des sauvegardes chez un prestataire cloud.</p>
+                    <ul>
+                        <li>Aucun matériel à gérer</li>
+                        <li>Géo-réplication automatique</li>
+                        <li>Coûts récurrents (abonnement)</li>
+                        <li>Dépendance à la bande passante</li>
+                        <li>Providers : AWS S3, Azure Backup, Veeam Cloud</li>
+                    </ul>
+                </div>
+
+                <div class="veille-card">
+                    <div class="veille-icon">📼</div>
+                    <h3>LTO (Linear Tape-Open)</h3>
+                    <p>Technologie de bande magnétique pour archivage long terme.</p>
+                    <ul>
+                        <li>Coût par To très faible</li>
+                        <li>Durée de vie : 30 ans</li>
+                        <li>Idéal pour l'archivage légal</li>
+                        <li>Débit élevé (jusqu'à 400 Mo/s)</li>
+                        <li>LTO-9 : jusqu'à 18 To par cartouche</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Contenu Sécurité & PRA -->
+            <div id="tab-securite" class="veille-content-grid hidden">
+                <div class="veille-card">
+                    <div class="veille-icon">🔐</div>
+                    <h3>Sécurité des Données</h3>
+                    <p>Protection et confidentialité des données sauvegardées.</p>
+                    <ul>
+                        <li>Chiffrement (AES-256)</li>
+                        <li>Contrôle d'accès strict</li>
+                        <li>Tests de restauration réguliers</li>
+                        <li>Versioning et immutabilité</li>
+                        <li>Conformité RGPD</li>
+                    </ul>
+                </div>
+
+                <div class="veille-card">
+                    <div class="veille-icon">🚨</div>
+                    <h3>PRA (Plan de Reprise d'Activité)</h3>
+                    <p>Procédures pour restaurer l'activité après un sinistre majeur.</p>
+                    <ul>
+                        <li>RTO : temps maximal d'interruption acceptable</li>
+                        <li>RPO : perte de données maximale tolérée</li>
+                        <li>Site de secours (chaud/froid)</li>
+                        <li>Tests réguliers obligatoires</li>
+                        <li>Documentation détaillée</li>
+                    </ul>
+                </div>
+
+                <div class="veille-card">
+                    <div class="veille-icon">💰</div>
+                    <h3>Enjeux & Coûts</h3>
+                    <p>Équilibrer performance, sécurité et budget.</p>
+                    <ul>
+                        <li>Investissement initial vs coûts récurrents</li>
+                        <li>TCO (Total Cost of Ownership)</li>
+                        <li>Impact sur la productivité</li>
+                        <li>Règle 3-2-1 : 3 copies, 2 supports, 1 hors site</li>
+                        <li>Stratégie adaptée à la criticité métier</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         SECTION CONTACT
+         ======================================== -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Me Contacter</h2>
+
+            <div class="contact-grid">
+                <!-- Informations de contact -->
+                <div class="contact-info-section">
+                    <h3>📬 Informations</h3>
+                    <div class="contact-cards">
+                        <div class="contact-card">
+                            <div class="contact-card-icon">📧</div>
+                            <div class="contact-card-content">
+                                <p class="contact-card-label">Email</p>
+                                <p class="contact-card-value">
+                                    <a href="mailto:felix.leroux94@gmail.com">felix.leroux94@gmail.com</a>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="contact-card">
+                            <div class="contact-card-icon">📱</div>
+                            <div class="contact-card-content">
+                                <p class="contact-card-label">Téléphone</p>
+                                <p class="contact-card-value">
+                                    <a href="tel:+33631774496">06 31 77 44 96</a>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="contact-card">
+                            <div class="contact-card-icon">🔗</div>
+                            <div class="contact-card-content">
+                                <p class="contact-card-label">LinkedIn</p>
+                                <p class="contact-card-value">
+                                    <a href="https://www.linkedin.com/in/felix-leroux-28a6a7265" target="_blank">Voir mon profil</a>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="contact-card">
+                            <div class="contact-card-icon">📍</div>
+                            <div class="contact-card-content">
+                                <p class="contact-card-label">Localisation</p>
+                                <p class="contact-card-value">Villeneuve-le-Roi (94)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulaire de contact -->
+                <div class="contact-form-section">
+                    <h3>✉️ Formulaire de contact</h3>
+                    <form class="contact-form" onsubmit="handleFormSubmit(event)">
+                        <div class="form-group">
+                            <label for="name">Nom</label>
+                            <input type="text" id="name" name="name" required placeholder="Votre nom">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required placeholder="votre.email@example.com">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" required placeholder="Votre message..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary form-submit">
+                            Envoyer le message 📩
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         PROJECT MODALS
+         ======================================== -->
+    
+    <!-- Modal ShredOS -->
+    <div id="modal-shredos" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeProjectModal('shredos')">&times;</span>
+            <div class="modal-header">
+                <p class="modal-category">🛡️ Stage DGFIP - Cybersécurité</p>
+                <h2 class="modal-title">Effacement sécurisé avec ShredOS</h2>
+            </div>
+            <div class="modal-body">
+                <!-- Contexte -->
+                <div class="procedure-section">
+                    <h3>📋 Contexte</h3>
+                    <div class="procedure-content">
+                        <p>
+                            Dans le cadre de mon stage à la Direction Générale des Finances Publiques (DGFIP), j'ai été chargé de mettre en place des procédures d'effacement sécurisé des supports de stockage avant leur sortie du parc informatique.
+                        </p>
+                        <p>
+                            <strong>Objectif :</strong> Garantir la confidentialité des données sensibles en conformité avec le RGPD et les exigences de sécurité de l'administration fiscale.
+                        </p>
+                        <p>
+                            <strong>Outil utilisé :</strong> ShredOS, une distribution Linux spécialisée dans l'effacement sécurisé basée sur le logiciel nwipe.
+                        </p>
+                        <div class="tech-stack">
+                            <span class="tech-badge">ShredOS</span>
+                            <span class="tech-badge">nwipe</span>
+                            <span class="tech-badge">USB bootable</span>
+                            <span class="tech-badge">RGPD</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Procédure -->
+                <div class="procedure-section">
+                    <h3>⚙️ Procédure détaillée</h3>
+                    <div class="procedure-content">
+                        <ol class="procedure-steps">
+                            <li>
+                                <strong>Préparation de la clé USB bootable</strong><br>
+                                Téléchargement de l'image ISO ShredOS depuis le site officiel et création d'une clé USB bootable avec Rufus ou Etcher.
+                            </li>
+                            <li>
+                                <strong>Démarrage sur ShredOS</strong><br>
+                                Configuration du BIOS/UEFI du poste cible pour démarrer sur la clé USB, puis lancement de ShredOS.
+                            </li>
+                            <li>
+                                <strong>Sélection du disque à effacer</strong><br>
+                                Identification du ou des disques à effacer dans l'interface nwipe (vérification du modèle et de la capacité pour éviter toute erreur).
+                            </li>
+                            <li>
+                                <strong>Choix de la méthode d'effacement</strong><br>
+                                Sélection de la méthode DoD Short (3 passes) pour un compromis entre sécurité et durée, ou DoD 5220.22-M (7 passes) pour les données hautement sensibles.
+                            </li>
+                            <li>
+                                <strong>Lancement de l'effacement</strong><br>
+                                Validation et démarrage du processus. Durée variable selon la capacité du disque (plusieurs heures pour des disques de grande capacité).
+                            </li>
+                            <li>
+                                <strong>Vérification et documentation</strong><br>
+                                À la fin du processus, vérification du rapport d'effacement généré par nwipe et documentation dans le registre de traçabilité avec le numéro de série du disque.
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+
+                <!-- Résultats -->
+                <div class="procedure-section">
+                    <h3>✅ Résultats</h3>
+                    <div class="procedure-content">
+                        <p>
+                            <strong>Plus de 50 disques effacés</strong> de manière sécurisée durant le stage, garantissant l'impossibilité de récupération des données même avec des outils forensiques avancés.
+                        </p>
+                        <p>
+                            <strong>Conformité RGPD assurée :</strong> Chaque effacement a été tracé avec la date, l'opérateur, le numéro de série du disque et la méthode utilisée.
+                        </p>
+                        <p>
+                            <strong>Documentation complète :</strong> Rédaction d'une procédure standardisée pour l'équipe technique, permettant d'uniformiser les pratiques d'effacement sécurisé au sein du service.
+                        </p>
+                        <p>
+                            <strong>Compétences développées :</strong> Maîtrise des outils d'effacement sécurisé, compréhension des enjeux de confidentialité et de conformité réglementaire.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal CheckMK -->
+    <div id="modal-checkmk" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeProjectModal('checkmk')">&times;</span>
+            <div class="modal-header">
+                <p class="modal-category">📊 Projet École - Supervision</p>
+                <h2 class="modal-title">Supervision réseau avec CheckMK</h2>
+            </div>
+            <div class="modal-body">
+                <!-- Contexte -->
+                <div class="procedure-section">
+                    <h3>📋 Contexte</h3>
+                    <div class="procedure-content">
+                        <p>
+                            Projet réalisé dans le cadre du BTS SIO option SISR visant à mettre en place une solution de supervision complète pour surveiller l'état et les performances d'une infrastructure réseau.
+                        </p>
+                        <p>
+                            <strong>Objectif :</strong> Déployer un système de monitoring permettant la détection proactive des incidents et la génération d'alertes automatiques.
+                        </p>
+                        <p>
+                            <strong>Technologies :</strong> CheckMK pour la supervision, protocole SNMPv3 pour la remontée sécurisée des informations des équipements réseau.
+                        </p>
+                        <div class="tech-stack">
+                            <span class="tech-badge">CheckMK</span>
+                            <span class="tech-badge">SNMPv3</span>
+                            <span class="tech-badge">Linux</span>
+                            <span class="tech-badge">Nagios</span>
+                            <span class="tech-badge">Alertes email</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Procédure -->
+                <div class="procedure-section">
+                    <h3>⚙️ Étapes de réalisation</h3>
+                    <div class="procedure-content">
+                        <ol class="procedure-steps">
+                            <li>
+                                <strong>Installation du serveur CheckMK</strong><br>
+                                Déploiement de CheckMK Raw Edition sur une VM Linux (Ubuntu Server), configuration de l'interface web et création du site de supervision.
+                            </li>
+                            <li>
+                                <strong>Configuration SNMPv3 sur les équipements</strong><br>
+                                Activation et configuration de SNMPv3 sur les switches, routeurs et serveurs à superviser avec authentification sécurisée (utilisateur + mot de passe + chiffrement).
+                            </li>
+                            <li>
+                                <strong>Ajout des hôtes à superviser</strong><br>
+                                Découverte automatique des équipements via SNMP, ajout manuel des hôtes critiques et configuration des services à monitorer (CPU, RAM, interfaces réseau, uptime).
+                            </li>
+                            <li>
+                                <strong>Configuration des seuils d'alerte</strong><br>
+                                Définition des seuils WARNING et CRITICAL pour chaque métrique (ex: CPU > 80% = warning, > 95% = critical).
+                            </li>
+                            <li>
+                                <strong>Mise en place des notifications</strong><br>
+                                Configuration des alertes par email en cas de dépassement des seuils ou de perte de connectivité avec un équipement.
+                            </li>
+                            <li>
+                                <strong>Création de dashboards personnalisés</strong><br>
+                                Conception de tableaux de bord visuels pour suivre en temps réel l'état de l'infrastructure (vue cartographique, graphiques de performance).
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+
+                <!-- Résultats -->
+                <div class="procedure-section">
+                    <h3>✅ Résultats</h3>
+                    <div class="procedure-content">
+                        <p>
+                            <strong>15 équipements supervisés</strong> en temps réel : switches, serveurs, postes de travail critiques, avec remontée d'informations toutes les 60 secondes.
+                        </p>
+                        <p>
+                            <strong>Détection proactive des incidents :</strong> Le système a permis d'identifier plusieurs situations problématiques avant impact utilisateur (saturation CPU sur un serveur, interface réseau en erreur).
+                        </p>
+                        <p>
+                            <strong>Dashboard opérationnel :</strong> Vue centralisée de l'état de santé de l'infrastructure, facilitant la prise de décision et le dépannage rapide.
+                        </p>
+                        <p>
+                            <strong>Documentation complète :</strong> Rédaction d'un guide d'utilisation et de procédures d'intervention en cas d'alerte.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Logs -->
+    <div id="modal-logs" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeProjectModal('logs')">&times;</span>
+            <div class="modal-header">
+                <p class="modal-category">📝 Projet École - Centralisation</p>
+                <h2 class="modal-title">Centralisation des logs avec Elastic Stack</h2>
+            </div>
+            <div class="modal-body">
+                <!-- Contexte -->
+                <div class="procedure-section">
+                    <h3>📋 Contexte</h3>
+                    <div class="procedure-content">
+                        <p>
+                            Projet académique visant à centraliser les logs de plusieurs serveurs et équipements réseau pour faciliter l'analyse, le dépannage et la détection d'anomalies.
+                        </p>
+                        <p>
+                            <strong>Problématique :</strong> Les logs étaient dispersés sur chaque équipement, rendant difficile la corrélation d'événements et l'analyse globale de l'infrastructure.
+                        </p>
+                        <p>
+                            <strong>Solution :</strong> Déploiement d'une stack ELK (Elasticsearch, Logstash, Kibana) pour collecter, indexer et visualiser les logs de manière centralisée.
+                        </p>
+                        <div class="tech-stack">
+                            <span class="tech-badge">Elasticsearch</span>
+                            <span class="tech-badge">Logstash</span>
+                            <span class="tech-badge">Kibana</span>
+                            <span class="tech-badge">Filebeat</span>
+                            <span class="tech-badge">Syslog</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Procédure -->
+                <div class="procedure-section">
+                    <h3>⚙️ Étapes de mise en œuvre</h3>
+                    <div class="procedure-content">
+                        <ol class="procedure-steps">
+                            <li>
+                                <strong>Installation d'Elasticsearch</strong><br>
+                                Déploiement du moteur de recherche et d'indexation Elasticsearch sur un serveur dédié, configuration des index et de la rétention des données (30 jours).
+                            </li>
+                            <li>
+                                <strong>Configuration de Logstash</strong><br>
+                                Installation et paramétrage de Logstash pour recevoir les logs via syslog, parsing des messages avec filtres grok et enrichissement des données.
+                            </li>
+                            <li>
+                                <strong>Déploiement de Filebeat sur les serveurs</strong><br>
+                                Installation de l'agent Filebeat sur chaque serveur Linux pour collecter et transmettre les logs systèmes vers Logstash.
+                            </li>
+                            <li>
+                                <strong>Configuration des équipements réseau</strong><br>
+                                Paramétrage des switches et routeurs pour envoyer leurs logs syslog vers le serveur Logstash.
+                            </li>
+                            <li>
+                                <strong>Installation de Kibana</strong><br>
+                                Déploiement de l'interface de visualisation Kibana et connexion à Elasticsearch pour l'exploration et l'analyse des logs.
+                            </li>
+                            <li>
+                                <strong>Création de dashboards et alertes</strong><br>
+                                Conception de tableaux de bord pour visualiser les événements critiques (échecs d'authentification, erreurs système, activité réseau suspecte).
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+
+                <!-- Résultats -->
+                <div class="procedure-section">
+                    <h3>✅ Résultats</h3>
+                    <div class="procedure-content">
+                        <p>
+                            <strong>Centralisation de 8 sources de logs</strong> : serveurs Linux, équipements réseau, services applicatifs, avec indexation de plusieurs milliers d'événements par jour.
+                        </p>
+                        <p>
+                            <strong>Recherche et analyse facilitées :</strong> Possibilité de rechercher instantanément dans l'historique des logs avec des filtres avancés (plage horaire, niveau de sévérité, source).
+                        </p>
+                        <p>
+                            <strong>Détection rapide d'anomalies :</strong> Identification d'événements suspects (tentatives de connexion échouées répétées, erreurs système inhabituelles) grâce aux dashboards temps réel.
+                        </p>
+                        <p>
+                            <strong>Gain de temps significatif :</strong> Réduction du temps de diagnostic des incidents grâce à la vue centralisée et aux capacités de corrélation d'événements.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================
+         FOOTER
+         ======================================== -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Félix LEROUX - Portfolio BTS SIO SISR</p>
+            <p>Tous droits réservés</p>
+            <div class="footer-links">
+                <a href="#accueil">Accueil</a>
+                <a href="#parcours">Parcours</a>
+                <a href="#competences">Compétences</a>
+                <a href="#projets">Projets</a>
+                <a href="#veille">Veille</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================
+         SCRIPTS JAVASCRIPT
+         ======================================== -->
+    <script>
+        // Fonction pour gérer les onglets de la veille technologique
+        function showVeilleTab(tabName) {
+            // Cacher tous les contenus
+            const allTabs = document.querySelectorAll('[id^="tab-"]');
+            allTabs.forEach(tab => tab.classList.add('hidden'));
+
+            // Désactiver tous les boutons
+            const allButtons = document.querySelectorAll('.tab-btn');
+            allButtons.forEach(btn => btn.classList.remove('active'));
+
+            // Afficher le contenu sélectionné
+            document.getElementById('tab-' + tabName).classList.remove('hidden');
+
+            // Activer le bouton correspondant
+            event.target.classList.add('active');
+        }
+
+        // Fonction pour gérer la soumission du formulaire de contact
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            
+            // Récupérer les données du formulaire
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+
+            // Simuler l'envoi (à remplacer par un vrai système d'envoi)
+            alert(`Merci ${name} pour votre message !\n\nVotre message a été reçu. Je vous répondrai à l'adresse : ${email}\n\n(Note : configurez un système d'envoi d'email pour rendre ce formulaire fonctionnel)`);
+            
+            // Réinitialiser le formulaire
+            event.target.reset();
+        }
+
+        // Smooth scroll pour les liens de navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                }
+            });
+        });
+
+        // Highlight de la section active dans la navigation
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('nav a');
+
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.style.color = '';
+                if (link.getAttribute('href') === '#' + current) {
+                    link.style.color = 'var(--accent-blue)';
+                }
+            });
+        });
+
+        // ========================================
+        // PROJECT FILTERING
+        // ========================================
+        function filterProjects(category) {
+            const cards = document.querySelectorAll('.project-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+            
+            // Update button states
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Filter cards
+            cards.forEach(card => {
+                if (category === 'all') {
+                    card.style.display = 'block';
+                } else {
+                    const cardCategory = card.getAttribute('data-category');
+                    card.style.display = cardCategory === category ? 'block' : 'none';
+                }
+            });
+        }
+
+        // ========================================
+        // PROJECT MODALS
+        // ========================================
+        function openProjectModal(projectId) {
+            const modal = document.getElementById('modal-' + projectId);
+            if (modal) {
+                modal.classList.add('show');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeProjectModal(projectId) {
+            const modal = document.getElementById('modal-' + projectId);
+            if (modal) {
+                modal.classList.remove('show');
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Close modal when clicking outside
+        window.addEventListener('click', function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.remove('show');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                const openModals = document.querySelectorAll('.modal.show');
+                openModals.forEach(modal => {
+                    modal.classList.remove('show');
+                    document.body.style.overflow = 'auto';
+                });
+            }
+        });
+    </script>
+</body>
+</html>
